@@ -1,0 +1,95 @@
+# W12 freeze: final models, hyperparameters, seed and evaluation protocol.
+# Selected on the VALIDATION split only (FinalTest was never loaded).
+# Each model below is run with its own config file:
+#   python -m src.run --config <config> --subset 0
+# Do not change any value here after the freeze; add a new versioned file instead.
+
+freeze:
+  version: v1
+  date: "2026-11-30"
+  tag: v1-freeze
+  selection_file: results/cp3_selection.json
+  results_log: results/runs.jsonl
+
+seed: 42
+
+protocol:
+  split: official temporal split (fit on train, tune and select on validation warm)
+  train_file: "MAIN DATA/interactions_train.csv"
+  validation_file: "SUPPORTING_DATA/interactions_validation_warm.csv"
+  evaluable_users_file: "SUPPORTING_DATA/evaluable_users_validation_warm.csv"
+  candidates_file: "MAIN DATA/candidate_items_warm.csv"
+  item_text: content_text_basic   # from MAIN DATA/items.csv
+  n_evaluable_users: 11659
+  n_candidates: 22753
+  relevance: rating >= 4.0
+  exclude_seen_training_items: true
+  k: 10
+  primary_metric: NDCG@10
+  tie_breaker: Recall@10
+  extra_metrics: [HitRate@10, MRR@10, Coverage@10, Jaccard@10]
+  activity_groups:
+    low: 1-4 training interactions
+    medium: 5-9 training interactions
+    high: ">= 10 training interactions"
+  selection_rule: highest validation NDCG@10 over all evaluable users, only runs with git_dirty == false
+  significance_test:
+    method: paired user-level bootstrap
+    n_resamples: 1000
+    seed: 42
+    confidence: 0.95
+    script: scripts/run_bootstrap.py
+  final_test: not used for tuning or selection
+
+tuning:
+  als:
+    method: full grid search
+    grid: {factors: [32, 64, 128], reg: [0.01, 0.1, 1.0], alpha: [10, 40], iterations: [15]}
+    n_configs: 18
+    configs: configs/e2_grid/
+  tfidf:
+    method: three selected configurations (same budget as embedding)
+    tried: {max_features: [5000, 20000], ngram_range: ["(1,1)", "(1,2)"]}
+    n_configs: 3
+    configs: [configs/e3a_tfidf_5000.yaml, configs/e3b_tfidf_20000.yaml, configs/e3c_tfidf_bigram.yaml]
+  embedding:
+    method: one hyperparameter varied (same budget as TF-IDF)
+    tried: {max_seq_length: [128, 256, 512]}
+    n_configs: 3
+    configs: [configs/e4a_embedding_128.yaml, configs/e4b_embedding_256.yaml, configs/e4c_embedding_512.yaml]
+
+final_models:
+  popularity:
+    experiment_id: E1
+    config: configs/e1_popularity.yaml
+    hyperparameters: {}
+    validation: {recall@10: 0.0135, ndcg@10: 0.0092}
+  als:
+    experiment_id: E2-07
+    config: configs/e2_grid/e2_07_f64_r0.01_a10.yaml
+    hyperparameters: {factors: 64, reg: 0.01, alpha: 10.0, iterations: 15}
+    validation: {recall@10: 0.0200, ndcg@10: 0.0124}
+  tfidf_cbf:
+    experiment_id: E3-B
+    config: configs/e3b_tfidf_20000.yaml
+    hyperparameters:
+      max_features: 20000
+      ngram_range: [1, 1]
+      min_df: 2
+      max_df: 0.5
+      sublinear_tf: true
+      stop_words: english
+      user_profile: mean of positive training items
+      similarity: cosine
+    validation: {recall@10: 0.0127, ndcg@10: 0.0075}
+  embedding_cbf:
+    experiment_id: E4-B
+    config: configs/e4b_embedding_256.yaml
+    hyperparameters:
+      model_name: sentence-transformers/all-MiniLM-L6-v2
+      embedding_dim: 384
+      max_seq_length: 256
+      batch_size: 64
+      user_profile: mean of positive training items
+      similarity: cosine
+    validation: {recall@10: 0.0087, ndcg@10: 0.0052}
