@@ -1,0 +1,83 @@
+{
+  "Popularity": {
+    "hit_users": 256,
+    "no_hit_users": 7694,
+    "same_subcat_as_history_share_of_top10": 0.6678867924528302,
+    "hit_rate_by_relevant_popularity": {
+      "<=2 train positives": {
+        "relevant_items": 1343,
+        "recall@10": 0.0
+      },
+      "3-20": {
+        "relevant_items": 6845,
+        "recall@10": 0.0
+      },
+      ">20": {
+        "relevant_items": 7364,
+        "recall@10": 0.036936447582835416
+      }
+    }
+  },
+  "ALS": {
+    "hit_users": 230,
+    "no_hit_users": 7720,
+    "same_subcat_as_history_share_of_top10": 0.7737735849056604,
+    "hit_rate_by_relevant_popularity": {
+      "<=2 train positives": {
+        "relevant_items": 1343,
+        "recall@10": 0.0
+      },
+      "3-20": {
+        "relevant_items": 6845,
+        "recall@10": 0.0
+      },
+      ">20": {
+        "relevant_items": 7364,
+        "recall@10": 0.03231939163498099
+      }
+    }
+  },
+  "TF-IDF": {
+    "hit_users": 127,
+    "no_hit_users": 7823,
+    "same_subcat_as_history_share_of_top10": 0.949811320754717,
+    "hit_rate_by_relevant_popularity": {
+      "<=2 train positives": {
+        "relevant_items": 1343,
+        "recall@10": 0.005956813104988831
+      },
+      "3-20": {
+        "relevant_items": 6845,
+        "recall@10": 0.008327246165084004
+      },
+      ">20": {
+        "relevant_items": 7364,
+        "recall@10": 0.00841933731667572
+      }
+    }
+  },
+  "Embedding": {
+    "hit_users": 86,
+    "no_hit_users": 7864,
+    "same_subcat_as_history_share_of_top10": 0.917496855345912,
+    "hit_rate_by_relevant_popularity": {
+      "<=2 train positives": {
+        "relevant_items": 1343,
+        "recall@10": 0.00967982129560685
+      },
+      "3-20": {
+        "relevant_items": 6845,
+        "recall@10": 0.006428049671292914
+      },
+      ">20": {
+        "relevant_items": 7364,
+        "recall@10": 0.004073872895165671
+      }
+    }
+  },
+  "relevant_item_train_popularity": {
+    "share_le2": 0.08635545267489712,
+    "share_gt20": 0.47350823045267487,
+    "median": 19.0
+  }
+}

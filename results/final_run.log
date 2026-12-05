@@ -1,0 +1,31 @@
+Evaluable users: 7950 | relevant items: 15552
+popularity: fit 0.2s, rec 0.08s
+ALS iteration 1/15 completed
+ALS iteration 2/15 completed
+ALS iteration 3/15 completed
+ALS iteration 4/15 completed
+ALS iteration 5/15 completed
+ALS iteration 6/15 completed
+ALS iteration 7/15 completed
+ALS iteration 8/15 completed
+ALS iteration 9/15 completed
+ALS iteration 10/15 completed
+ALS iteration 11/15 completed
+ALS iteration 12/15 completed
+ALS iteration 13/15 completed
+ALS iteration 14/15 completed
+ALS iteration 15/15 completed
+als: fit 121.2s, rec 3.35s
+tfidf: fit 3.3s, rec 12.68s
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 2107.99it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loaded cached item embeddings: cache\all-MiniLM-L6-v2_len256_19a7f65e68.npy
+embedding: fit 10.0s, rec 3.29s
+            Precision@10  Recall@10  NDCG@10  ...  HitRate@10  MRR@10  Coverage@10
+model                                         ...                                 
+Popularity        0.0034     0.0159   0.0103  ...      0.0322  0.0132       0.0008
+ALS               0.0030     0.0163   0.0100  ...      0.0289  0.0113       0.0409
+TF-IDF            0.0016     0.0091   0.0050  ...      0.0160  0.0050       0.6512
+Embedding         0.0011     0.0062   0.0034  ...      0.0108  0.0035       0.5635
+
+[4 rows x 7 columns]

@@ -1,0 +1,54 @@
+{
+  "timing": {
+    "popularity": {
+      "fit_seconds": 0.16,
+      "recommend_seconds_total": 0.076,
+      "latency_ms_per_user": 0.0095
+    },
+    "als": {
+      "fit_seconds": 121.19,
+      "recommend_seconds_total": 3.35,
+      "latency_ms_per_user": 0.4213
+    },
+    "tfidf": {
+      "fit_seconds": 3.29,
+      "recommend_seconds_total": 12.683,
+      "latency_ms_per_user": 1.5954
+    },
+    "embedding": {
+      "fit_seconds": 9.99,
+      "recommend_seconds_total": 3.294,
+      "latency_ms_per_user": 0.4144
+    }
+  },
+  "popularity": {
+    "Novelty@10_bits": 8.355842841543563,
+    "ILD@10_embedding_space_(2000 users)": 0.5747678487598896,
+    "share_top100_popular@10": 1.0,
+    "mean_train_popularity_of_recs@10": 1232.5433333333333
+  },
+  "als": {
+    "Novelty@10_bits": 10.50663430303373,
+    "ILD@10_embedding_space_(2000 users)": 0.6051792051494121,
+    "share_top100_popular@10": 0.5137987421383647,
+    "mean_train_popularity_of_recs@10": 382.57213836477985
+  },
+  "tfidf": {
+    "Novelty@10_bits": 14.79100716779286,
+    "ILD@10_embedding_space_(2000 users)": 0.37542614263296126,
+    "share_top100_popular@10": 0.022830188679245283,
+    "mean_train_popularity_of_recs@10": 32.26430188679245
+  },
+  "embedding": {
+    "Novelty@10_bits": 14.932341055113008,
+    "ILD@10_embedding_space_(2000 users)": 0.3122780241370201,
+    "share_top100_popular@10": 0.01378616352201258,
+    "mean_train_popularity_of_recs@10": 27.5328679245283
+  },
+  "Jaccard@10": {
+    "tfidf_vs_embedding": 0.16344380119191732,
+    "als_vs_tfidf": 0.012330170289455294,
+    "als_vs_embedding": 0.008859746480518722,
+    "popularity_vs_tfidf": 0.0018779653536356614
+  }
+}

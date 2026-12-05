@@ -1,0 +1,25 @@
+model,category,n_users,share_of_failures,share_of_all_users
+Popularity,Near-miss (relevant item at rank 11-50),359,0.046659734858331164,0.045157232704402514
+Popularity,Sub-category shift (no relevant item in a sub-category from the user's history),1973,0.2564335846113855,0.2481761006289308
+Popularity,Long-tail target (all relevant items have <= 2 positive training interactions),298,0.038731479074603586,0.03748427672955975
+Popularity,"Sparse history (<= 4 training interactions, none of the above)",1941,0.2522744996100858,0.24415094339622642
+Popularity,"Other (same sub-category, not long-tail: ranked below top-50)",3123,0.40590070184559396,0.3928301886792453
+Popularity,TOTAL no-hit users,7694,1.0,0.9677987421383648
+ALS,Near-miss (relevant item at rank 11-50),408,0.05284974093264249,0.05132075471698113
+ALS,Sub-category shift (no relevant item in a sub-category from the user's history),2023,0.2620466321243523,0.25446540880503143
+ALS,Long-tail target (all relevant items have <= 2 positive training interactions),298,0.03860103626943005,0.03748427672955975
+ALS,"Sparse history (<= 4 training interactions, none of the above)",1923,0.24909326424870468,0.24188679245283018
+ALS,"Other (same sub-category, not long-tail: ranked below top-50)",3068,0.3974093264248705,0.3859119496855346
+ALS,TOTAL no-hit users,7720,1.0,0.9710691823899371
+TF-IDF,Near-miss (relevant item at rank 11-50),253,0.0323405343218714,0.031823899371069185
+TF-IDF,Sub-category shift (no relevant item in a sub-category from the user's history),2087,0.26677745110571394,0.26251572327044026
+TF-IDF,Long-tail target (all relevant items have <= 2 positive training interactions),285,0.036431036686693084,0.035849056603773584
+TF-IDF,"Sparse history (<= 4 training interactions, none of the above)",1995,0.2550172568068516,0.2509433962264151
+TF-IDF,"Other (same sub-category, not long-tail: ranked below top-50)",3203,0.40943372107887,0.4028930817610063
+TF-IDF,TOTAL no-hit users,7823,1.0,0.9840251572327045
+Embedding,Near-miss (relevant item at rank 11-50),185,0.023524923702950153,0.023270440251572325
+Embedding,Sub-category shift (no relevant item in a sub-category from the user's history),2091,0.26589521871820954,0.2630188679245283
+Embedding,Long-tail target (all relevant items have <= 2 positive training interactions),282,0.03585961342828077,0.03547169811320755
+Embedding,"Sparse history (<= 4 training interactions, none of the above)",2025,0.25750254323499494,0.25471698113207547
+Embedding,"Other (same sub-category, not long-tail: ranked below top-50)",3281,0.4172177009155646,0.41270440251572327
+Embedding,TOTAL no-hit users,7864,1.0,0.9891823899371069

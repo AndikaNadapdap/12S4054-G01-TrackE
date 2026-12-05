@@ -1,0 +1,41 @@
+{
+  "train": {
+    "rows": 427957,
+    "users": 54483,
+    "items": 22753,
+    "sparsity": 0.9996547764179686
+  },
+  "validation": {
+    "rows": 41284,
+    "users": 15748,
+    "items": 11381
+  },
+  "test_all": {
+    "rows": 42595,
+    "users": 13198,
+    "items": 10532
+  },
+  "test_warm": {
+    "rows": 19760,
+    "users": 9541,
+    "items": 7538,
+    "positive_rows": 15969
+  },
+  "test_cold_item": {
+    "rows": 13986,
+    "users": 4476,
+    "items": 1736
+  },
+  "candidates_warm": 22753,
+  "evaluable_users": 7950,
+  "relevant_items_total": 15552,
+  "relevant_per_user_mean": 1.9562264150943396,
+  "relevant_per_user_median": 1.0,
+  "activity_group_counts": {
+    "low (1-4)": 3560,
+    "medium (5-9)": 2544,
+    "high (>=10)": 1846
+  },
+  "evaluable_users_with_validation_history": 4218,
+  "relevant_items_share_in_train_positives": 0.9955632716049383
+}
