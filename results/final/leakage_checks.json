@@ -1,0 +1,8 @@
+{
+  "candidate_set_identical_to_validation_protocol": true,
+  "test_first_timestamp_after_last_validation_timestamp": true,
+  "user_item_pairs_overlap_test_vs_train": 0,
+  "user_item_pairs_overlap_test_vs_validation": 0,
+  "evaluable_users_missing_from_train": 0,
+  "test_warm_items_outside_candidates": 0
+}
