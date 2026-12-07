@@ -1,0 +1,7 @@
+split,interactions,users,items,sparsity
+Train,427957,54483,22753,99.9655%
+Validation (all),41284,15748,11381,
+FinalTest (all),42595,13198,10532,
+FinalTest warm,19760,9541,7538,
+FinalTest cold-item (not evaluated),13986,4476,1736,
+"Evaluated users (warm, >= 1 relevant)",15969,7950,22753,

@@ -1,0 +1,50 @@
+{
+  "seed": 42,
+  "k_values": [
+    5,
+    10,
+    20
+  ],
+  "list_length_stored": 50,
+  "git_commit": "aea3c72db7bbc9aabec18c74388ae0a0f64805bb",
+  "git_tag_freeze": "fe585cf09e9d47ee3d0ecd950442ca6010ac6464",
+  "git_dirty_src_configs": false,
+  "config_hash": {
+    "E1": "06b58e5cd7e6ab3fcad528f00a85564e4b357e32083f9035d7e12e9d0bfb631f",
+    "E2-07": "cce38686370c8b76d95bea752ef6780f88c83a98bbf2c7397b52661ed35144ca",
+    "E3-B": "f62cb1cbfb7bcd320857f7f8a775fba985d1070790bb0abd7786a5984865daba",
+    "E4-B": "3d543db4450be86946a16958597ec6d4ceac2a0d385d8c2c3626753cc47e84bd"
+  },
+  "timing": {
+    "popularity": {
+      "fit_seconds": 0.16,
+      "recommend_seconds_total": 0.076,
+      "latency_ms_per_user": 0.0095
+    },
+    "als": {
+      "fit_seconds": 121.19,
+      "recommend_seconds_total": 3.35,
+      "latency_ms_per_user": 0.4213
+    },
+    "tfidf": {
+      "fit_seconds": 3.29,
+      "recommend_seconds_total": 12.683,
+      "latency_ms_per_user": 1.5954
+    },
+    "embedding": {
+      "fit_seconds": 9.99,
+      "recommend_seconds_total": 3.294,
+      "latency_ms_per_user": 0.4144
+    }
+  },
+  "leakage_checks": {
+    "candidate_set_identical_to_validation_protocol": true,
+    "test_first_timestamp_after_last_validation_timestamp": true,
+    "user_item_pairs_overlap_test_vs_train": 0,
+    "user_item_pairs_overlap_test_vs_validation": 0,
+    "evaluable_users_missing_from_train": 0,
+    "test_warm_items_outside_candidates": 0
+  },
+  "run_utc": "2026-12-05T07:14:40.221477+00:00",
+  "n_users": 7950
+}
